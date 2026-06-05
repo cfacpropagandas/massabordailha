@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Massabor da Ilha</title>
+    
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#d4af37">
+    <link rel="apple-touch-icon" href="/logo.jpg">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <div class="mobile-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="inauguracao-badge">🎉 INAUGURAÇÃO 🎉</div>
+            <img src="logo.jpg" alt="Logo Massabor da Ilha" class="logo-img" id="logoAdminTrigger">
+            <h1>Massabor</h1>
+            <div class="location-banner">
+                📍 Entrega R$ 7,00 (Carananduba à Vila)
+            </div>
+            <div class="sao-joao-banner">
+                🔥 Arraiá de Sabores! 🔥
+            </div>
+        </div>
+
+        <!-- Conteúdo -->
+        <div class="content">
+            <h2 class="section-title">Nossas Massas</h2>
+            
+            <div class="menu-item">
+                <svg class="menu-img" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="100" height="100" fill="#20150e"/>
+                    <circle cx="50" cy="50" r="35" fill="#3a271a"/>
+                    <path d="M 30 50 Q 50 10 70 50 Q 50 90 30 50" fill="#d4af37"/>
+                </svg>
+                <div class="menu-details">
+                    <h3 class="menu-title">Fettuccine ao Ragu</h3>
+                    <p class="menu-desc">Massa artesanal envolvida em ragu de carne de panela de cozimento lento.</p>
+                    <div class="menu-price-row">
+                        <span class="menu-price">R$ 48,00</span>
+                        <button class="add-btn" onclick="addToCart('p1', 'Fettuccine ao Ragu', 48.00)">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <svg class="menu-img" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="100" height="100" fill="#20150e"/>
+                    <circle cx="50" cy="50" r="35" fill="#3a271a"/>
+                    <circle cx="50" cy="50" r="18" fill="#fdf5e6"/>
+                </svg>
+                <div class="menu-details">
+                    <h3 class="menu-title">Spaghetti Carbonara</h3>
+                    <p class="menu-desc">A verdadeira receita italiana com guanciale, pecorino e pimenta preta.</p>
+                    <div class="menu-price-row">
+                        <span class="menu-price">R$ 52,00</span>
+                        <button class="add-btn" onclick="addToCart('p2', 'Spaghetti Carbonara', 52.00)">+</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button id="floatingCart" class="floating-cart">
+            🛒 Ver Carrinho <span id="cartBadge" class="cart-badge">0</span>
+        </button>
+
+        <!-- Bottom Navigation Atualizado -->
+        <div class="bottom-nav">
+            <div class="nav-item active">
+                <span class="nav-icon">🏠</span>
+                <span>Início</span>
+            </div>
+            <div class="nav-item" id="navHistoryBtn">
+                <span class="nav-icon">🧾</span>
+                <span>Pedidos</span>
+            </div>
+            <div class="nav-item" id="navProfileBtn">
+                <span class="nav-icon">👤</span>
+                <span>Perfil</span>
+            </div>
+        </div>
+
+        <!-- Modal do Carrinho -->
+        <div id="cartModal" class="bottom-modal">
+            <div class="modal-header">
+                <h2>Seu Pedido</h2>
+                <button id="closeCart" class="close-modal">▼</button>
+            </div>
+            
+            <div id="cartItems" class="modal-body">
+                <!-- Itens -->
+            </div>
+
+            <div class="checkout-form">
+                <div class="form-group">
+                    <label>Forma de Pagamento</label>
+                    <select id="paymentMethod">
+                        <option value="Mercado Pago (Online pelo App)">Mercado Pago (Pagar online pelo App)</option>
+                        <option value="Pix na Entrega">Pix na Entrega</option>
+                        <option value="Cartão de Crédito na Entrega">Cartão de Crédito na Entrega</option>
+                        <option value="Cartão de Débito na Entrega">Cartão de Débito na Entrega</option>
+                        <option value="Dinheiro">Dinheiro</option>
+                    </select>
+                </div>
+
+                <!-- Nova Caixa de Confirmação de Endereço -->
+                <div class="address-confirm">
+                    <label>
+                        <input type="checkbox" id="confirmAddressCheck">
+                        <span>
+                            Confirmo a entrega neste endereço: 
+                            <strong id="displayAddress">Faça o cadastro no Perfil primeiro</strong>
+                        </span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <div class="cart-total-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">R$ 0,00</span>
+                </div>
+                <div class="cart-total-row">
+                    <span>Taxa de Entrega:</span>
+                    <span>R$ 7,00</span>
+                </div>
+                <div class="cart-total-row final">
+                    <span>Total:</span>
+                    <span id="total">R$ 0,00</span>
+                </div>
+                <button id="checkoutBtn" class="btn-primary btn-whatsapp" disabled>
+                    Finalizar Pedido 📱
+                </button>
+            </div>
+        </div>
+
+        <!-- Modal de Perfil -->
+        <div id="profileModal" class="bottom-modal">
+            <div class="modal-header">
+                <h2>Meu Cadastro</h2>
+                <button id="closeProfile" class="close-modal">▼</button>
+            </div>
+            
+            <div class="modal-body">
+                <p style="color: var(--text-muted); font-size: 13px; margin-top: 0; margin-bottom: 20px;">
+                    Preencha seus dados para agilizar seus pedidos.
+                </p>
+                <div class="form-group"><label>Nome Completo</label><input type="text" id="regName" placeholder="Ex: João da Silva"></div>
+                
+                <div class="form-group"><label>WhatsApp</label><input type="tel" id="regPhone" placeholder="(91) 90000-0000"></div>
+                
+                <div class="form-group"><label>E-mail (Opcional)</label><input type="email" id="regEmail" placeholder="joao@email.com"></div>
+                
+                <h3 style="font-size:14px; color:var(--primary-color); border-bottom:1px solid #3a271a; padding-bottom:5px;">Endereço de Entrega</h3>
+                
+                <div class="form-group">
+                    <label>Rua/Travessa e Número</label>
+                    <input type="text" id="regStreet" placeholder="Ex: Travessa 15 de Novembro, 123">
+                </div>
+
+                <div class="form-group">
+                    <label>Bairro (Área de Cobertura)</label>
+                    <select id="regBairro">
+                        <option value="">-- Selecione o Bairro --</option>
+                        <option value="Aeroporto">Aeroporto</option>
+                        <option value="Ariramba">Ariramba</option>
+                        <option value="Carananduba">Carananduba</option>
+                        <option value="Chapéu Virado">Chapéu Virado</option>
+                        <option value="Farol">Farol</option>
+                        <option value="Mangueiras">Mangueiras</option>
+                        <option value="Maracajá">Maracajá</option>
+                        <option value="Murubira">Murubira</option>
+                        <option value="Natal do Murubira">Natal do Murubira</option>
+                        <option value="Porto Artur">Porto Artur</option>
+                        <option value="Praia Grande">Praia Grande</option>
+                        <option value="Prainha">Prainha</option>
+                        <option value="São Francisco">São Francisco</option>
+                        <option value="Vila">Vila</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Ponto de Referência</label>
+                    <input type="text" id="regRef" placeholder="Ex: Em frente ao mercadinho">
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button id="saveProfileBtn" class="btn-primary">Salvar Dados</button>
+            </div>
+        </div>
+
+        <!-- NOVO: Modal de Histórico (Pedidos Anteriores) -->
+        <div id="historyModal" class="bottom-modal">
+            <div class="modal-header">
+                <h2>Meus Pedidos</h2>
+                <button id="closeHistory" class="close-modal">▼</button>
+            </div>
+            <div class="modal-body" id="historyListContainer">
+                <!-- Injetado via JS -->
+            </div>
+        </div>
+
+        <!-- NOVO: Modal Admin Oculto (Banco de Dados Simulado) -->
+        <div id="adminModal" class="bottom-modal">
+            <div class="modal-header">
+                <h2>B.D. Clientes (Admin)</h2>
+                <button id="closeAdmin" class="close-modal">▼</button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size: 12px; color: var(--text-muted); margin-top:0;">
+                    <em>Aviso: Este é um simulador local do banco de dados (Painel do Restaurante). Em produção, conectaremos isto ao Firebase.</em>
+                </p>
+                <div id="adminClientsList">
+                    <!-- Injetado via JS -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JS -->
+    <script src="/app.js"></script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a0720c41c9963f20',t:'MTc4MDY5MjYwOA=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

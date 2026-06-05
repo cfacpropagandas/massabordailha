@@ -1,0 +1,16 @@
+{
+  "name": "Massabor da Ilha",
+  "short_name": "Massabor",
+  "description": "Delivery de Massas Italianas na Ilha de Mosqueiro",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#120c08",
+  "theme_color": "#d4af37",
+  "icons": [
+    {
+      "src": "logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
